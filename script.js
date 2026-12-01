@@ -10,7 +10,19 @@ const magyarAbece = [
     "x", "y", "z"
 ];
 
+let alapUsers = [
+    { email: 'superadmin@admin.hu', neve: 'superadmin', nyeresSzam: 0 }
+];
+
+function login(){
+    document.getElementById("urlapBox").style.display = "none"
+    document.getElementById("tunes").style.display = "block";
+    document.getElementById("userNameh1").innerHTML = `Szia ${userName}!`
+    userNaemff = userName;
+}
+
 function check() {
+    document.getElementById("hiba").style.color = "Red";
     let hibaUzenet = "";
     let emailhejes = false;
     let email = document.getElementById("emailIp").value
@@ -55,14 +67,12 @@ function check() {
         hibaUzenet += "A felhasználónév karaterei nem megfelelőek!<br>"
     }
 
-    if (hibaUzenet == "") {
-        document.getElementById("urlapBox").style.display = "none"
-        document.getElementById("tunes").style.display = "block";
-        document.getElementById("userNameh1").innerHTML = `Szia ${userName}!`
-        userNaemff = userName;
-    }
-
     document.getElementById("hiba").innerHTML = hibaUzenet;
+
+    if (hibaUzenet == "") {
+        document.getElementById("hiba").innerHTML = "Sikeres Regisztrácíó!";
+        document.getElementById("hiba").style.color = "Green";
+    }
 }
 
 

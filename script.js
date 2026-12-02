@@ -10,15 +10,58 @@ const magyarAbece = [
     "x", "y", "z"
 ];
 
+let userIndexNow = 0;
 let alapUsers = [
     { email: 'superadmin@admin.hu', neve: 'superadmin', nyeresSzam: 0 }
 ];
 
-function login(){
-    document.getElementById("urlapBox").style.display = "none"
-    document.getElementById("tunes").style.display = "block";
-    document.getElementById("userNameh1").innerHTML = `Szia ${userName}!`
-    userNaemff = userName;
+
+
+
+
+function logout(){
+
+
+    document.getElementById("tunes").style.display = "none";
+    document.getElementById("nyertBlock").style.display = "none"
+
+    document.getElementById("tePont").innerHTML = userPoint
+    document.getElementById("gepPont").innerHTML = computerPoint
+
+    document.getElementById("urlapBox").style.display = "flex";
+    document.getElementById("hiba").innerHTML = "";
+
+    document.getElementById("emailIp").value = "";
+    document.getElementById("userIp").value = "";
+
+}
+
+
+function log() {
+    console.log("========")
+    for (let i = 0; alapUsers.length > i; i++) {
+        console.log(`${alapUsers[i].email} | ${alapUsers[i].neve} | ${alapUsers[i].nyeresSzam}`)
+    }
+    console.log("========")
+}
+
+function login() {
+
+
+    let email = document.getElementById("emailIp").value
+    let userName = document.getElementById("userIp").value
+
+
+    for (let i = 0; alapUsers.length > i; i++) {
+        if (email == alapUsers[i].email && userName == alapUsers[i].neve) {
+            document.getElementById("urlapBox").style.display = "none"
+            document.getElementById("tunes").style.display = "block";
+            document.getElementById("userNameh1").innerHTML = `Szia ${userName}!`
+            userNaemff = userName;
+            userIndexNow = i;
+        }
+    }
+
 }
 
 function check() {
@@ -58,13 +101,18 @@ function check() {
     if (userName.length < 8) {
         hibaUzenet += "Minimum 8 karakternek kell lenie a felhasználónévnek!<br>"
     }
-    for(let g = 0; userName.length > g; g++){
-        if(!magyarAbece.includes(userName[g].toLowerCase())){
+    for (let g = 0; userName.length > g; g++) {
+        if (!magyarAbece.includes(userName[g].toLowerCase())) {
             magyarAbeceBetu = true;
         }
     }
-    if(magyarAbeceBetu){
+    if (magyarAbeceBetu) {
         hibaUzenet += "A felhasználónév karaterei nem megfelelőek!<br>"
+    }
+    for (let i = 0; alapUsers.length > i; i++) {
+        if (email == alapUsers[i].email && userName == alapUsers[i].neve) {
+            hibaUzenet += "Ez a felhasználó már létezik a rendszerünkbe"
+        }
     }
 
     document.getElementById("hiba").innerHTML = hibaUzenet;
@@ -72,6 +120,8 @@ function check() {
     if (hibaUzenet == "") {
         document.getElementById("hiba").innerHTML = "Sikeres Regisztrácíó!";
         document.getElementById("hiba").style.color = "Green";
+        alapUsers.push({ email: `${email}`, neve: `${userName}`, nyeresSzam: 0 })
+        console.log("siker")
     }
 }
 
@@ -151,6 +201,8 @@ function play(playerChoice) {
         document.getElementById("gepPontEnd").innerHTML = computerPoint
         if (userPoint >= 10) {
             document.getElementById("nyertesSpan").innerHTML = `${userNaemff}`
+            alapUsers[userIndexNow].nyeresSzam++;
+            document.getElementById("userNyeresSzam").innerHTML = `${alapUsers[userIndexNow].nyeresSzam}`
         }
         if (computerPoint >= 10) {
             document.getElementById("nyertesSpan").innerHTML = "A gép"

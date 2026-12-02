@@ -13,13 +13,17 @@
     <div class="rendezo">
 
         <div class="main">
+            <button class="cpBt" onclick="log()">Cl log</button>
+               
             <div id="urlapBox" class="urlapBox">
+
                 <img class="regImg" src="img/13881.jpg" alt="">
                 <h1>Reg!</h1>
                 <input id="emailIp" placeholder="parti@turr.hu" type="text">
                 <input id="userIp" placeholder="Név" maxlength="20" type="text">
-                <button onclick="check()">Regisztráció!</button>
-                <button onclick="login()">Login</button>
+                <button class="bt2" onclick="login()">Login</button>
+                <button class="bt2" onclick="check()">Regisztráció!</button>
+          
                 <p id="hiba"></p>
             </div>
 
@@ -30,24 +34,29 @@
                 <p id="tePontEnd" class="pirosP">0</p>
                 <p>Gép pontja</p>
                 <p id="gepPontEnd" class="pirosP">0</p>
+
+                <p>Eddigi összes nyerésed:</p>
+                <p id="userNyeresSzam" class="pirosP">0</p>
             </div>
 
             <div id="tunes" class="tunes">
-            <h1 id="userNameh1"></h1>
-            <h2>Válassz!</h2>
-            <div class="imgContainer">
-                <img id="koImg" onclick="play('ko')" class="seletedImg" src="img/ko.png" alt="">
-                <img id="papirImg" onclick="play('papir')" class="seletedImg" src="img/papir.png" alt="">
-                <img id="olloImg" onclick="play('ollo')" class="seletedImg" src="img/ollo.png" alt="">
-            </div>
-            <h2>Gép választása</h2>
-            <img id="gepKep" src="img/ollo.png" alt="">
+                <button class="cpBt" onclick="logout()">LogOut</button>
+                <h1 id="userNameh1"></h1>
+                <h2>Válassz!</h2>
+                <div class="imgContainer">
+                    <img id="koImg" onclick="play('ko')" class="seletedImg" src="img/ko.png" alt="">
+                    <img id="papirImg" onclick="play('papir')" class="seletedImg" src="img/papir.png" alt="">
+                    <img id="olloImg" onclick="play('ollo')" class="seletedImg" src="img/ollo.png" alt="">
+                </div>
+                <h2>Gép választása</h2>
+                <img id="gepKep" src="img/ollo.png" alt="">
 
-            <h3>Eredmény: <span id="nyertes">----</span>!</h3>
-            <p>Te pontod</p>
-            <p id="tePont" class="pirosP">0</p>
-            <p>Gép pontja</p>
-            <p id="gepPont" class="pirosP">0</p>
+                <h3>Eredmény: <span id="nyertes">----</span>!</h3>
+                <p>Te pontod</p>
+                <p id="tePont" class="pirosP">0</p>
+                <p>Gép pontja</p>
+                <p id="gepPont" class="pirosP">0</p>
+
             </div>
         </div>
     </div>

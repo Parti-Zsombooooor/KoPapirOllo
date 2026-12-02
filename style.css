@@ -63,6 +63,20 @@ img{
     background-color: rgb(180, 180, 180);
 }
 
+.bt2{
+    border: 0px;
+    border-radius: 10px;
+    width: fit-content;
+    padding: 3px 15px;
+    margin: 3px;
+    transition: all 0.2s ease;
+    font-size: 15px;
+
+}
+.bt2:hover{
+    background-color: rgb(180, 180, 180);
+}
+
 .tunes{
     display: none;
 }
@@ -116,4 +130,17 @@ img{
     margin-bottom: 30px;
     border-radius: 20px;
     overflow: hidden;
+}
+
+.cpBt{
+ opacity: 50%;
+ background-color: gray;
+ border: 0px;
+ border-radius: 10px;
+ color: white;
+ margin-bottom: 5px;
+}
+
+.cpBt:active{
+    background-color: rgb(0, 255, 0);
 }

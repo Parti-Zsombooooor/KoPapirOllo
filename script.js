@@ -19,7 +19,7 @@ let alapUsers = [
 
 
 
-function logout(){
+function logout() {
     resi();
 
     document.getElementById("tunes").style.display = "none";
@@ -62,79 +62,86 @@ function login() {
             userNaemff = userName;
             userIndexNow = i;
             document.getElementById("logutBt").style.display = "block";
-        }else{
-            
-       
-             document.getElementById("hiba").innerHTML = "Nincs ilyen felhasználó!"
+        } else {
+
+
+            document.getElementById("hiba").innerHTML = "Nincs ilyen felhasználó!"
         }
     }
 
 }
 
 function check() {
-    document.getElementById("hiba").style.color = "Red";
-    let hibaUzenet = "";
-    let emailhejes = false;
-    let email = document.getElementById("emailIp").value
-    let userName = document.getElementById("userIp").value
+    try {
 
-    let vanKukac = false;
-    let vanPont = false;
-    let voltEkukac = false;
-    let elobb = false;
-    let magyarAbeceBetu = false;
+        document.getElementById("hiba").style.color = "Red";
+        let hibaUzenet = "";
+        let emailhejes = false;
+        let email = document.getElementById("emailIp").value
+        let userName = document.getElementById("userIp").value
 
-    for (let i = 0; email.length > i; i++) {
+        let vanKukac = false;
+        let vanPont = false;
+        let voltEkukac = false;
+        let elobb = false;
+        let magyarAbeceBetu = false;
 
-        if (email[i] == "@") {
-            vanKukac = true;
-            voltEkukac = true
-        }
-        if (email[i] == ".") {
-            vanPont = true;
-            if (voltEkukac) {
-                elobb = true;
+        for (let i = 0; email.length > i; i++) {
+
+            if (email[i] == "@") {
+                vanKukac = true;
+                voltEkukac = true
+            }
+            if (email[i] == ".") {
+                vanPont = true;
+                if (voltEkukac) {
+                    elobb = true;
+                }
             }
         }
-    }
-    if (!vanKukac && !vanPont) {
-        hibaUzenet += "Ez nem egy email!<br>"
+        if (!vanKukac && !vanPont) {
+            hibaUzenet += "Ez nem egy email!<br>"
 
-    }
-    if (!elobb) {
-        hibaUzenet += "Nem jó az email sorend!<br>"
-    }
-
-    if (userName.length < 8) {
-        hibaUzenet += "Minimum 8 karakternek kell lenie a felhasználónévnek!<br>"
-    }
-    for (let g = 0; userName.length > g; g++) {
-        if (!magyarAbece.includes(userName[g].toLowerCase())) {
-            magyarAbeceBetu = true;
         }
-    }
-    if (magyarAbeceBetu) {
-        hibaUzenet += "Csak betűk szereplehetnek a felhasználónévben!<br>"
-    }
-    for (let i = 0; alapUsers.length > i; i++) {
-        if (email == alapUsers[i].email) {
-            hibaUzenet += "Ez a email már használva van!<br>"
+        if (!elobb) {
+            hibaUzenet += "Nem jó az email sorend!<br>"
         }
-        if (userName == alapUsers[i].neve) {
-            hibaUzenet += "Ez a felhasználónév már foglat!<br>"
+
+        if (userName.length < 8) {
+            hibaUzenet += "Minimum 8 karakternek kell lenie a felhasználónévnek!<br>"
+          
         }
-    }
 
-    document.getElementById("hiba").innerHTML = hibaUzenet;
+        for (let g = 0; userName.length > g; g++) {
+            if (!magyarAbece.includes(userName[g].toLowerCase())) {
+                magyarAbeceBetu = true;
+            }
+        }
+        if (magyarAbeceBetu) {
+            hibaUzenet += "Csak betűk szereplehetnek a felhasználónévben!<br>"
+        }
+        for (let i = 0; alapUsers.length > i; i++) {
+            if (email == alapUsers[i].email) {
+                hibaUzenet += "Ez a email már használva van!<br>"
+            }
+            if (userName == alapUsers[i].neve) {
+                hibaUzenet += "Ez a felhasználónév már foglat!<br>"
+            }
+        }
 
-    if (hibaUzenet == "") {
-        document.getElementById("hiba").innerHTML = "Sikeres Regisztrácíó!";
-        document.getElementById("hiba").style.color = "Green";
-        alapUsers.push({ email: `${email}`, neve: `${userName}`, nyeresSzam: 0 })
-        console.log("siker")
+
+        if (hibaUzenet == "") {
+            hibaUzenet = "";
+            hibaUzenet = "Sikeres Regisztrácíó!";
+            document.getElementById("hiba").style.color = "Green";
+            alapUsers.push({ email: `${email}`, neve: `${userName}`, nyeresSzam: 0 })
+            console.log("siker")
+        }
+        throw new Error( hibaUzenet);
+    } catch (error) {
+        document.getElementById("hiba").innerHTML = error;
     }
 }
-
 
 
 function resi() {

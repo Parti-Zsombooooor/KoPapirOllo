@@ -20,7 +20,7 @@ let alapUsers = [
 
 
 function logout(){
-
+    resi();
 
     document.getElementById("tunes").style.display = "none";
     document.getElementById("nyertBlock").style.display = "none"

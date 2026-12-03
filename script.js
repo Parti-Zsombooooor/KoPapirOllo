@@ -34,6 +34,8 @@ function logout(){
     document.getElementById("emailIp").value = "";
     document.getElementById("userIp").value = "";
 
+    document.getElementById("logutBt").style.display = "none";
+
 }
 
 
@@ -59,6 +61,11 @@ function login() {
             document.getElementById("userNameh1").innerHTML = `Szia ${userName}!`
             userNaemff = userName;
             userIndexNow = i;
+            document.getElementById("logutBt").style.display = "block";
+        }else{
+            
+       
+             document.getElementById("hiba").innerHTML = "Nincs ilyen felhasználó!"
         }
     }
 
@@ -107,11 +114,14 @@ function check() {
         }
     }
     if (magyarAbeceBetu) {
-        hibaUzenet += "A felhasználónév karaterei nem megfelelőek!<br>"
+        hibaUzenet += "Csak betűk szereplehetnek a felhasználónévben!<br>"
     }
     for (let i = 0; alapUsers.length > i; i++) {
-        if (email == alapUsers[i].email && userName == alapUsers[i].neve) {
-            hibaUzenet += "Ez a felhasználó már létezik a rendszerünkbe"
+        if (email == alapUsers[i].email) {
+            hibaUzenet += "Ez a email már használva van!<br>"
+        }
+        if (userName == alapUsers[i].neve) {
+            hibaUzenet += "Ez a felhasználónév már foglat!<br>"
         }
     }
 

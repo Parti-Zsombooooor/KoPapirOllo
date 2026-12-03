@@ -139,7 +139,7 @@ function check() {
         }
         throw new Error( hibaUzenet);
     } catch (error) {
-        document.getElementById("hiba").innerHTML = error;
+        document.getElementById("hiba").innerHTML = error.message;
     }
 }
 
